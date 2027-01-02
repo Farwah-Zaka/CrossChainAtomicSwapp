@@ -102,6 +102,9 @@ for (javax.swing.JButton btn : buttons) {
             }
         });
 
+        btnView.setBackground(new java.awt.Color(37, 99, 235));
+        btnView.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btnView.setForeground(new java.awt.Color(255, 255, 255));
         btnView.setText("View Orders");
         btnView.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -109,6 +112,9 @@ for (javax.swing.JButton btn : buttons) {
             }
         });
 
+        btnSearch.setBackground(new java.awt.Color(37, 99, 235));
+        btnSearch.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btnSearch.setForeground(new java.awt.Color(255, 255, 255));
         btnSearch.setText("Search Orders");
         btnSearch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -116,6 +122,9 @@ for (javax.swing.JButton btn : buttons) {
             }
         });
 
+        btnMatch.setBackground(new java.awt.Color(37, 99, 235));
+        btnMatch.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btnMatch.setForeground(new java.awt.Color(255, 255, 255));
         btnMatch.setText("Match Orders");
         btnMatch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -123,6 +132,9 @@ for (javax.swing.JButton btn : buttons) {
             }
         });
 
+        btnCancel.setBackground(new java.awt.Color(37, 99, 235));
+        btnCancel.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btnCancel.setForeground(new java.awt.Color(255, 255, 255));
         btnCancel.setText("Cancel Orders");
         btnCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -132,6 +144,8 @@ for (javax.swing.JButton btn : buttons) {
 
         jPanel1.setBackground(new java.awt.Color(30, 64, 175));
 
+        lblTotalOrders.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lblTotalOrders.setForeground(new java.awt.Color(255, 255, 255));
         lblTotalOrders.setText("Total Orders: 0");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -153,6 +167,8 @@ for (javax.swing.JButton btn : buttons) {
 
         jPanel2.setBackground(new java.awt.Color(21, 128, 61));
 
+        lblBuyOrders.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lblBuyOrders.setForeground(new java.awt.Color(255, 255, 255));
         lblBuyOrders.setText("Buy Orders: 0");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -174,6 +190,8 @@ for (javax.swing.JButton btn : buttons) {
 
         pnlSellOrders.setBackground(new java.awt.Color(180, 83, 9));
 
+        lblSellOrders.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lblSellOrders.setForeground(new java.awt.Color(255, 255, 255));
         lblSellOrders.setText("Sell Orders: 0");
 
         javax.swing.GroupLayout pnlSellOrdersLayout = new javax.swing.GroupLayout(pnlSellOrders);
