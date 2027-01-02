@@ -110,6 +110,11 @@ for (javax.swing.JButton btn : buttons) {
         });
 
         btnSearch.setText("Search Orders");
+        btnSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSearchActionPerformed(evt);
+            }
+        });
 
         btnMatch.setText("Match Orders");
         btnMatch.addActionListener(new java.awt.event.ActionListener() {
@@ -119,6 +124,11 @@ for (javax.swing.JButton btn : buttons) {
         });
 
         btnCancel.setText("Cancel Orders");
+        btnCancel.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCancelActionPerformed(evt);
+            }
+        });
 
         jPanel1.setBackground(new java.awt.Color(30, 64, 175));
 
@@ -257,11 +267,9 @@ form.setVisible(true);        // TODO add your handling code here:
     }//GEN-LAST:event_btnSellActionPerformed
 
     private void btnMatchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMatchActionPerformed
-String message = orderBook.matchOrders();
-
-javax.swing.JOptionPane.showMessageDialog(this, message);
-
-refreshCounts();        // TODO add your handling code here:
+       MatchOrders match = new MatchOrders(orderBook);
+match.setLocationRelativeTo(this);
+match.setVisible(true); // TODO add your handling code here:
     }//GEN-LAST:event_btnMatchActionPerformed
 
     private void btnViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewActionPerformed
@@ -269,6 +277,18 @@ refreshCounts();        // TODO add your handling code here:
     view.setLocationRelativeTo(this);
     view.setVisible(true);// TODO add your handling code here:
     }//GEN-LAST:event_btnViewActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+      SearchOrder search = new SearchOrder(orderBook);
+search.setLocationRelativeTo(this);
+search.setVisible(true);  // TODO add your handling code here:
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
+     CancelOrder cancel = new CancelOrder(orderBook);
+cancel.setLocationRelativeTo(this);
+cancel.setVisible(true);   // TODO add your handling code here:
+    }//GEN-LAST:event_btnCancelActionPerformed
 
     /**
      * @param args the command line arguments

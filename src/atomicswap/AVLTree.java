@@ -109,4 +109,66 @@ public class AVLTree {
 
         return null;
     }
+    public void delete(int id) {
+    root = deleteNode(root, id);
+}
+
+private Node minValueNode(Node node) {
+    Node current = node;
+
+    while (current.left != null) {
+        current = current.left;
+    }
+
+    return current;
+}
+
+private Node deleteNode(Node node, int id) {
+    if (node == null) {
+        return null;
+    }
+
+    if (id < node.key) {
+        node.left = deleteNode(node.left, id);
+    } else if (id > node.key) {
+        node.right = deleteNode(node.right, id);
+    } else {
+        if (node.left == null) {
+            return node.right;
+        } else if (node.right == null) {
+            return node.left;
+        }
+
+        Node successor = minValueNode(node.right);
+        node.key = successor.key;
+        node.order = successor.order;
+        node.right = deleteNode(node.right, successor.key);
+    }
+
+    node.height = 1 + Math.max(
+        height(node.left), height(node.right)
+    );
+
+    int b = balance(node);
+
+    if (b > 1 && balance(node.left) >= 0) {
+        return rightRotate(node);
+    }
+
+    if (b > 1 && balance(node.left) < 0) {
+        node.left = leftRotate(node.left);
+        return rightRotate(node);
+    }
+
+    if (b < -1 && balance(node.right) <= 0) {
+        return leftRotate(node);
+    }
+
+    if (b < -1 && balance(node.right) > 0) {
+        node.right = rightRotate(node.right);
+        return leftRotate(node);
+    }
+
+    return node;
+}
 }

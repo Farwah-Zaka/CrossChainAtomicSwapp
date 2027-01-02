@@ -84,4 +84,33 @@ public class SkipList {
 
         return null;
     }
+    public void delete(int id) {
+    Node[] update = new Node[MAX_LEVEL + 1];
+    Node current = head;
+
+    for (int i = level; i >= 0; i--) {
+        while (current.next[i] != null &&
+               current.next[i].order.getId() < id) {
+            current = current.next[i];
+        }
+        update[i] = current;
+    }
+
+    current = current.next[0];
+
+    if (current != null && current.order.getId() == id) {
+        for (int i = 0; i <= level; i++) {
+            if (update[i].next[i] != current) {
+                break;
+            }
+            update[i].next[i] = current.next[i];
+        }
+
+        while (level > 0 && head.next[level] == null) {
+            level--;
+        }
+    }
+}
+    
+    
 }

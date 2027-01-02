@@ -59,6 +59,7 @@ public class OrderBook {
     
     public String matchOrders() {
     for (int i = 0; i < order.size(); i++) {
+
         Order buy = order.get(i);
 
         if (!buy.getType().equalsIgnoreCase("Buy")) {
@@ -66,6 +67,7 @@ public class OrderBook {
         }
 
         for (int j = 0; j < order.size(); j++) {
+
             Order sell = order.get(j);
 
             if (sell.getType().equalsIgnoreCase("Sell")
@@ -74,8 +76,11 @@ public class OrderBook {
                 && buy.getNetwork().equalsIgnoreCase(sell.getNetwork())
                 && buy.getPrice() >= sell.getPrice()) {
 
-                order.remove(Math.max(i, j));
-                order.remove(Math.min(i, j));
+                int buyId = buy.getId();
+                int sellId = sell.getId();
+
+                removeOrder(buyId);
+                removeOrder(sellId);
 
                 return "Orders Matched Successfully!";
             }
@@ -83,5 +88,40 @@ public class OrderBook {
     }
 
     return "No Matching Orders Found!";
+}
+
+    public Order searchAVL(int id) {
+    return avlTree.search(id);
+}
+
+public Order searchSkipList(int id) {
+    return skipList.search(id);
+}
+
+public boolean removeOrder(int id) {
+    Order target = null;
+
+    for (Order o : order) {
+        if (o.getId() == id) {
+            target = o;
+            break;
+        }
+    }
+
+    if (target == null) {
+        return false;
+    }
+
+    order.remove(target);
+    avlTree.delete(id);
+    skipList.delete(id);
+
+    if (target.getType().equalsIgnoreCase("Buy")) {
+        buyHeap.removeById(id);
+    } else {
+        sellHeap.removeById(id);
+    }
+
+    return true;
 }
 }
